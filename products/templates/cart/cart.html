@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h4 class="mb-3">🛒 Giỏ hàng của bạn</h4>
+
+    <div class="row">
+
+        <!-- LEFT -->
+        <div class="col-md-8">
+
+            {% for item in items %}
+            <div class="card mb-3 shadow-sm">
+
+                <div class="card-body d-flex align-items-center">
+
+                    <!-- CHECKBOX -->
+                    <input type="checkbox"
+                            class="form-check-input me-3 item-check"
+                            data-id="{{ item.id }}"
+                            data-price="{{ item.product.price }}"
+                            data-qty="{{ item.quantity }}">
+
+                    <!-- IMAGE -->
+                    <img src="{{ item.product.image.url }}"
+                         style="width:90px;height:90px;object-fit:cover;border-radius:8px;"
+                         class="me-3">
+
+                    <!-- INFO -->
+                    <div class="flex-grow-1">
+
+                        <h6 class="mb-1">{{ item.product.name }}</h6>
+
+                        <!-- PRICE -->
+                        <div class="text-danger fw-bold">
+                            {{ item.product.price }} VNĐ
+                        </div>
+
+                        <!-- QUANTITY -->
+                        <div class="mt-2 d-flex align-items-center">
+
+                            <button onclick="updateCart({{ item.id }}, 'dec')"
+                                    class="btn btn-outline-secondary btn-sm">-</button>
+
+                            <span id="qty-{{ item.id }}" class="mx-2">
+                                {{ item.quantity }}
+                            </span>
+
+                            <button onclick="updateCart({{ item.id }}, 'inc')"
+                                    class="btn btn-outline-secondary btn-sm">+</button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TOTAL ITEM -->
+                    <div class="text-end">
+
+
+                        <div class="text-muted">
+                            = {{ item.product.price|floatformat:0|add:"0" }} VNĐ
+                        </div>
+
+                        <a href="/cart/delete/{{ item.id }}/"
+                           class="btn btn-sm btn-danger mt-2">
+                            Xóa
+                        </a>
+
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="col-md-4">
+
+            <div class="card shadow-sm p-3">
+
+                <h6>Tóm tắt đơn hàng</h6>
+
+                <hr>
+
+                <p class="d-flex justify-content-between">
+                    <span>Tạm tính</span>
+                    <span id="subtotal">0 VNĐ</span>
+                </p>
+
+                <p class="d-flex justify-content-between">
+                    <span>Giảm giá</span>
+                    <span>0 VNĐ</span>
+                </p>
+
+                <hr>
+
+                <h5 class="d-flex justify-content-between text-danger">
+                    <span>Tổng tiền</span>
+                    <span id="total">0 VNĐ</span>
+                </h5>
+
+                <a href="/orders/checkout/" class="btn btn-warning w-100 mt-3">
+                    Thanh toán
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JS tính tiền -->
+<script>
+
+function updateTotal() {
+
+    let total = 0;
+
+    document.querySelectorAll('.item-check:checked').forEach(item => {
+        let price = parseFloat(item.dataset.price);
+        let qty = parseInt(item.dataset.qty);
+        total += price * qty;
+    });
+
+    document.getElementById('subtotal').innerText = total + " VNĐ";
+    document.getElementById('total').innerText = total + " VNĐ";
+}
+
+// khi tick checkbox
+document.querySelectorAll('.item-check').forEach(item => {
+    item.addEventListener('change', updateTotal);
+});
+
+</script>
+
+{% endblock %}

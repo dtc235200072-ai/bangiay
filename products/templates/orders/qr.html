@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Thanh toán chuyển khoản</h2>
+
+<div class="card p-3">
+
+    <p><b>Chủ tài khoản:</b> {{ account_name }}</p>
+    <p><b>Số tài khoản:</b> {{ account_number }}</p>
+    <p><b>Ngân hàng:</b> {{ bank }}</p>
+
+    <hr>
+
+    <p><b>Số tiền:</b> {{ order.total_price }} VNĐ</p>
+
+    <p><b>Nội dung chuyển khoản:</b></p>
+    <div class="alert alert-warning">
+        ORDER{{ order.id }} - {{ order.full_name }}
+    </div>
+
+    <!-- QR CODE -->
+    <img width="250"
+         src="https://img.vietqr.io/image/{{ bank }}-{{ account_number }}-compact.png?amount={{ order.total_price }}&addInfo=ORDER{{ order.id }}">
+
+</div>
+
+<br>
+
+<a href="/accounts/dashboard/" class="btn btn-success">
+    Tôi đã chuyển khoản
+</a>
+
+{% endblock %}

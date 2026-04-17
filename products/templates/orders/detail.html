@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h3 class="fw-bold mb-3">📦 Chi tiết đơn hàng</h3>
+
+    <!-- ORDER INFO CARD -->
+    <div class="card shadow-sm p-3 mb-4 border-0">
+
+        <div class="row">
+
+            <div class="col-md-4">
+                <p class="text-muted mb-1">Người nhận</p>
+                <h5 class="fw-bold">{{ order.full_name }}</h5>
+            </div>
+
+            <div class="col-md-4">
+                <p class="text-muted mb-1">Số điện thoại</p>
+                <h5>{{ order.phone }}</h5>
+            </div>
+
+            <div class="col-md-4">
+                <p class="text-muted mb-1">Địa chỉ</p>
+                <h6>{{ order.address }}</h6>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <!-- STATUS + TOTAL -->
+        <div class="d-flex justify-content-between align-items-center">
+
+            <div>
+                <p class="text-muted mb-1">Trạng thái</p>
+
+                {% if order.status == "pending" %}
+                    <span class="badge bg-warning text-dark">Đang xử lý</span>
+                {% elif order.status == "shipping" %}
+                    <span class="badge bg-info">Đang giao hàng</span>
+                {% elif order.status == "done" %}
+                    <span class="badge bg-success">Hoàn thành</span>
+                {% else %}
+                    <span class="badge bg-secondary">Không xác định</span>
+                {% endif %}
+
+            </div>
+
+            <div class="text-end">
+                <p class="text-muted mb-1">Tổng tiền</p>
+                <h4 class="text-danger fw-bold">
+                    {{ order.total_price }} VNĐ
+                </h4>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ITEMS -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white fw-bold">
+            🛒 Sản phẩm đã đặt
+        </div>
+
+        <div class="card-body">
+
+            <table class="table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Số lượng</th>
+                        <th>Giá</th>
+                        <th>Tạm tính</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for i in items %}
+                    <tr>
+
+                        <td class="fw-semibold">
+                            {{ i.product_name }}
+                        </td>
+
+                        <td>
+                            {{ i.quantity }}
+                        </td>
+
+                        <td class="text-muted">
+                            {{ i.price }} VNĐ
+                        </td>
+
+                        <td class="text-danger fw-bold">
+                            {{ i.price|floatformat:0|add:"0"|floatformat:0 }}
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- BACK BUTTON -->
+    <div class="mt-3">
+        <a href="/orders/history/" class="btn btn-outline-dark">
+            ← Quay lại lịch sử
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

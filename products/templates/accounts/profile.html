@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h4 class="mb-3">👤 Thông tin cá nhân</h4>
+
+    <form method="POST" class="card p-4 shadow-sm">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label>Tên</label>
+            <input type="text" name="name" value="{{ user.first_name }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Email</label>
+            <input type="email" name="email" value="{{ user.email }}" class="form-control">
+        </div>
+
+        <button class="btn btn-warning">Cập nhật</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

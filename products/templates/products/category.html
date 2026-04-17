@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid mt-3">
+
+    <div class="row">
+
+        <!-- 🧭 SIDEBAR -->
+        <div class="col-md-2">
+
+            <div class="sidebar bg-white p-3 rounded shadow-sm">
+
+                <h6>📂 Danh mục</h6>
+                <a href="/category/Giày nam/" class="d-block">Giày nam</a>
+                <a href="/category/Giày nữ/" class="d-block">Giày nữ</a>
+
+                <hr>
+
+                <h6>🏷 Hãng</h6>
+                <a href="?brand=Nike" class="d-block">Nike</a>
+                <a href="?brand=Adidas" class="d-block">Adidas</a>
+                <a href="?brand=Puma" class="d-block">Puma</a>
+
+                <hr>
+
+                <h6>🎨 Màu sắc</h6>
+                <a href="?color=đen" class="d-block">Đen</a>
+                <a href="?color=trắng" class="d-block">Trắng</a>
+                <a href="?color=xanh" class="d-block">Xanh</a>
+
+                <hr>
+
+                <a href="" class="btn btn-sm btn-outline-danger w-100">
+                    Xóa bộ lọc
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- 📦 PRODUCT -->
+        <div class="col-md-10">
+
+            <h5 class="mb-3">
+                👟 {{ current_category }}
+            </h5>
+
+            <div class="row">
+
+                {% for p in products %}
+                <div class="col-md-3 mb-3">
+
+                    <div class="card product-card shadow-sm h-100 position-relative">
+
+                        {% if p.original_price %}
+                        <span class="badge bg-danger position-absolute" style="top:10px; left:10px;">
+                            -{{ p.discount_percent }}%
+                        </span>
+                        {% endif %}
+
+                        <img src="{{ p.image.url }}"
+                             class="card-img-top"
+                             style="height:180px; object-fit:cover;">
+
+                        <div class="card-body">
+
+                            <h6 class="fw-bold">{{ p.name }}</h6>
+
+                            <small class="text-muted">
+                                Đã bán {{ p.sold }}
+                            </small>
+
+                            <!-- 💰 GIÁ -->
+                            <div>
+                                {% if p.original_price %}
+                                    <span class="text-muted text-decoration-line-through">
+                                        {{ p.original_price }} VNĐ
+                                    </span><br>
+                                    <span class="text-danger fw-bold">
+                                        {{ p.price }} VNĐ
+                                    </span>
+                                {% else %}
+                                    <span class="text-danger fw-bold">
+                                        {{ p.price }} VNĐ
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                            <div class="mt-2 d-flex justify-content-between">
+
+                                <a href="/products/detail/{{ p.id }}"
+                                   class="btn btn-sm btn-dark">
+                                    Xem
+                                </a>
+
+                                <button onclick="addToCart({{ p.id }})"
+                                        class="btn btn-warning btn-sm">
+                                    🛒 Thêm
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                {% empty %}
+                <p>Không có sản phẩm</p>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
